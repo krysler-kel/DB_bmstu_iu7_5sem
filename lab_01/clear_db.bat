@@ -1,0 +1,1 @@
+psql -U postgres -d postgres -c "DROP TABLE IF EXISTS parking_sessions CASCADE; DROP TABLE IF EXISTS drivers CASCADE; DROP TABLE IF EXISTS vehicles CASCADE; DROP TABLE IF EXISTS parking_spots CASCADE; DROP TABLE IF EXISTS parking_slots CASCADE;"
