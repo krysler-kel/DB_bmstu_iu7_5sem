@@ -21,31 +21,35 @@ def print_result(rows):
 
 
 def task_1_scalar(db: DBManager):
-    # print_header("1. Скалярный запрос: общая статистика")
-    rows = db.fetch_all(queries.QUERY_SCALAR)
-    print_result(rows)
-
+    try:
+        rows = db.fetch_all(queries.QUERY_SCALAR)
+        print_result(rows)
+    except RuntimeError as e:
+        print(f"Ошибка БД: {e}")
 
 def task_2_joins(db: DBManager):
-    # print_header("2. Запрос с несколькими JOIN: последние 10 сессий")
-    rows = db.fetch_all(queries.QUERY_JOINS)
-    print_result(rows)
-
+    try:
+        rows = db.fetch_all(queries.QUERY_JOINS)
+        print_result(rows)
+    except RuntimeError as e:
+        print(f"Ошибка БД: {e}")
 
 def task_3_cte_window(db: DBManager):
-    # print_header("3. CTE + оконные функции: рейтинг марок машин")
-    rows = db.fetch_all(queries.QUERY_CTE_WINDOW)
-    print_result(rows)
-
+    try:
+        rows = db.fetch_all(queries.QUERY_CTE_WINDOW)
+        print_result(rows)
+    except RuntimeError as e:
+        print(f"Ошибка БД: {e}")
 
 def task_4_metadata(db: DBManager):
-    # print_header("4. Метаданные: кол-во столбцов в таблице drivers")
-    rows = db.fetch_all(queries.QUERY_METADATA) 
-    print_result(rows)
+    try:
+        rows = db.fetch_all(queries.QUERY_METADATA) 
+        print_result(rows)
+    except RuntimeError as e:
+        print(f"Ошибка БД: {e}")
 
 
 def task_5_function(db: DBManager):
-    # print_header("5. Скалярная функция avg_total_spots()")
     try:
         rows = db.fetch_all(queries.QUERY_FUNCTION)
         print_result(rows)
@@ -53,12 +57,10 @@ def task_5_function(db: DBManager):
         print(f"Ошибка: {e}")
 
 def task_6_function(db: DBManager):
-    # print_header("6. Табличная функция get_driver_summary()")
     try:
         d_id_str = input("Введите ID водителя: ")
         d_id = int(d_id_str)
 
-        # Передаем параметр (d_id,) в fetch_all вместо call_proc
         rows = db.fetch_all(queries.QUERY_MULTI_OPS_FUNCTION, (d_id,))
         print_result(rows)
     except ValueError:
@@ -67,7 +69,6 @@ def task_6_function(db: DBManager):
         print(f"Ошибка БД: {e}")
 
 def task_7_procedure(db: DBManager):
-    # print_header("7. Хранимая процедура -- установка статуса \"Занято\" парковочному месту")
     try:
         spot_id_str = input("Введите ID парковочного места: ")
         spot_id = int(spot_id_str)
@@ -83,12 +84,13 @@ def task_7_procedure(db: DBManager):
 
 
 def task_8_system_function(db: DBManager):
-    # print_header("8. Вызов системной функции")
-    rows = db.fetch_all(queries.QUERY_SYSTEM_FUNCTION)
-    print_result(rows)
+    try:
+        rows = db.fetch_all(queries.QUERY_SYSTEM_FUNCTION)
+        print_result(rows)
+    except RuntimeError as e:
+        print(f"Ошибка БД: {e}")
 
 def task_9_create_table(db: DBManager):
-    # print_header("9. Создание таблицы parking_fines")
     try:
         db.execute(queries.QUERY_CREATE_TABLE)
         print("Таблица penalties создана (или уже существовала).")
@@ -96,7 +98,6 @@ def task_9_create_table(db: DBManager):
         print(f"Ошибка: {e}")
 
 def task_10_insert_data(db: DBManager):
-    # print_header("10. Вставка данных в созданную таблицу")
     try:
         db.execute(queries.QUERY_INSERT_DATA)
         print("Данные добавлены.")
